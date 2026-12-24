@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="kk"><head><meta charset="utf-8">
-<title>English with Mr. Wise: Lesson 2</title>
+<title>English with Mr Waiz: Lesson 2</title>
 <meta name="claude:search" content="An interactive beginner English lesson for Kazakh speakers, made for a phone. The learner taps letters and words to hear them, traces letters with a finger, does short self-checking exercises and practises asking a name. Dark green screens with yellow and orange letter tiles. Also: alphabet lesson, phonics app, online worksheet.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Onest:wght@400;600;800&display=swap" rel="stylesheet">
@@ -163,7 +163,7 @@ function talk(lines,end){
 
 const steps=[
 {t:'cover',r(){
-  v.append(el(`<p class="lead" style="margin:6px 0 20px">English with Mr. Wise</p>`));
+  v.append(el(`<p class="lead" style="margin:6px 0 20px">English with Mr Waiz</p>`));
   const b=el('<div class="blocks"></div>');[['D','dog'],['E','bed'],['F','fog'],['G','big'],['L','leg'],['N','pen'],['R','red'],['S','sit']].forEach(([l,c])=>{const x=el(`<button class="en" aria-label="${l} әрпі, ${c}">${l}</button>`);x.onclick=()=>play(c);b.append(x)});v.append(b);
   v.append(el('<h1 tabindex="-1">Жаңа әріптер, жаңа сөздер</h1>'),el('<p class="lead">2-сабақ. Бүгіннен кейін 26 әріптің 18-ін білесіз. Шамамен 20 минут.</p>'),
   el('<ul><li>Тағы 8 ағылшын әрпін танисыз</li><li>Үйдегі заттарды ағылшынша оқып, атайсыз</li><li>Адамның атын ағылшынша сұрайсыз</li></ul>'))}},
@@ -206,7 +206,7 @@ const steps=[
 {t:'Бір әріпті өзгертіңіз',l:'Тек бір әріп өзгереді, ал сөз жаңа болады.',r(){
   const C=(a,w,o)=>({q:`<div><span class="en" style="font-size:40px">${a} →</span><br><span class="pic" style="font-size:64px">${W[w][0]}</span><br>${W[w][1]}</div>`,o,a:o.indexOf(w),say:w,w,why:`<span class="en">${a} → ${w}</span>`,hint:'Екі әрпі өзгеріссіз қалуы керек.'});
   quiz([C('bag','bat',['bat','big','hat']),C('bat','cat',['cap','cat','bed']),C('cat','cap',['hat','map','cap']),C('cap','map',['map','cat','lamp'])])}},
-{t:'Танысайық!',l:'Енді сіз де сұрақ қоясыз.',r(){talk(me=>[['Mr. Wise','Hello! What’s your name?','Сәлеметсіз бе! Атыңыз кім?',['hello','whats']],[0,`I’m ${me}.`],['Mr. Wise','Nice to meet you.','Танысқаныма қуаныштымын.',['nice']],[0,'Nice to meet you.'],[0,'Hello! What’s your name?','Жаңа адам келді. Атын сұраңыз!'],['Tom','Hello! I’m Tom.','Сәлеметсіз бе! Мен Томмын.',['hello','imtom']],[0,'Nice to meet you.'],['Tom','Nice to meet you. Goodbye!','Танысқаныма қуаныштымын. Сау болыңыз!',['nice','goodbye']],[0,'Goodbye!']],'Сіз екі адаммен таныстыңыз.')}},
+{t:'Танысайық!',l:'Енді сіз де сұрақ қоясыз.',r(){talk(me=>[['Mr Waiz','Hello! What’s your name?','Сәлеметсіз бе! Атыңыз кім?',['hello','whats']],[0,`I’m ${me}.`],['Mr Waiz','Nice to meet you.','Танысқаныма қуаныштымын.',['nice']],[0,'Nice to meet you.'],[0,'Hello! What’s your name?','Жаңа адам келді. Атын сұраңыз!'],['Tom','Hello! I’m Tom.','Сәлеметсіз бе! Мен Томмын.',['hello','imtom']],[0,'Nice to meet you.'],['Tom','Nice to meet you. Goodbye!','Танысқаныма қуаныштымын. Сау болыңыз!',['nice','goodbye']],[0,'Goodbye!']],'Сіз екі адаммен таныстыңыз.')}},
 {t:'Жарайсыз!',l:'Сіз 2-сабақты аяқтадыңыз. Енді 18 әріп пен 16 сөзді білесіз.',r(){
   S.done[S.step]=1;const m=S.miss.filter(w=>W[w]);
   if(m.length){v.append(el('<h2 style="margin-top:0">Тағы бір қайталаңыз</h2>'));const k=el('<div class="keys"></div>');m.forEach(w=>{const b=el(`<button class="en">${w} – ${W[w][1]}</button>`);b.onclick=()=>play(w);k.append(b)});v.append(k)}

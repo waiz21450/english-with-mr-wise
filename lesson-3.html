@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="kk"><head><meta charset="utf-8">
-<title>English with Mr. Wise: Lesson 3</title>
+<title>English with Mr Waiz: Lesson 3</title>
 <meta name="claude:search" content="An interactive beginner English lesson for Kazakh speakers, made for a phone. The learner taps letters and words to hear them, traces letters with a finger, does short self-checking exercises and practises a short conversation about things in a bag. Dark green screens with yellow and orange letter tiles. Also: alphabet lesson, phonics app, online worksheet.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Onest:wght@400;600;800&display=swap" rel="stylesheet">
@@ -164,7 +164,7 @@ function talk(lines,end){
 const AZ={A:'cat',B:'bat',C:'cap',D:'dog',E:'bed',F:'fog',G:'big',H:'hat',I:'six',J:'jam',K:'desk',L:'leg',M:'map',N:'pen',O:'hot',P:'pot',Q:'quiz',R:'red',S:'sit',T:'top',U:'bus',V:'van',W:'web',X:'box',Y:'yes',Z:'zip'};
 const steps=[
 {t:'cover',r(){
-  v.append(el(`<p class="lead" style="margin:6px 0 20px">English with Mr. Wise</p>`));
+  v.append(el(`<p class="lead" style="margin:6px 0 20px">English with Mr Waiz</p>`));
   const b=el('<div class="blocks"></div>');[...'JQUVWXYZ'].forEach(l=>{const x=el(`<button class="en" aria-label="${l} әрпі, ${AZ[l]}">${l}</button>`);x.onclick=()=>play(AZ[l]);b.append(x)});v.append(b);
   v.append(el('<h1 tabindex="-1">Соңғы сегіз әріп</h1>'),el('<p class="lead">3-сабақ. Бүгіннен кейін ағылшын әліпбиінің барлық 26 әрпін танисыз. Шамамен 20 минут.</p>'),
   el('<ul><li>Соңғы 8 әріпті танисыз</li><li>Жаңа 8 сөзді өзіңіз оқисыз</li><li>Сөз жарысына қатысасыз</li></ul>'))}},
@@ -212,7 +212,7 @@ const steps=[
     on=false;const s=Math.round((Date.now()-t0)/1000);say.innerHTML=`<b>Барлық 12 сөзді таптыңыз!</b>Уақытыңыз: ${s} секунд.`;st.textContent='Тағы бір рет';play('welldone');fin()};g.append(b)});
   st.onclick=()=>{if(on){play(order[n]);return}order=[...A];for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}n=0;on=true;t0=Date.now();g.querySelectorAll('.ok').forEach(x=>x.classList.remove('ok'));say.textContent='';st.textContent='Қайта тыңдау';ask()};
   v.append(st,g,say)}},
-{t:'Сөмкеңізде не бар?',l:'Mr. Wise және Tom-мен сөйлесіңіз.',r(){talk(me=>[['Mr. Wise','Hello! What’s in your bag?','Сәлеметсіз бе! Сөмкеңізде не бар?',['hello','whatsbag']],[0,'A pen and a red cap.','Қалам мен қызыл кепка. Дауыстап айтыңыз'],['Mr. Wise','Well done!','Жарайсыз!',['welldone']],[0,'Hello! What’s your name?','Жаңа адам келді. Атын сұраңыз!'],['Tom','I’m Tom.','Мен Томмын.',['imtom']],[0,`I’m ${me}. What’s in your bag?`,'Танысып, сөмкесінде не бар екенін сұраңыз'],['Tom','A map and a red pen.','Карта мен қызыл қалам.',['mappen']],[0,'Nice to meet you. Goodbye!'],['Tom','Goodbye!','Сау болыңыз!',['goodbye']]],'Енді өз сөмкеңізге қарап, нақты заттарды атаңыз.')}},
+{t:'Сөмкеңізде не бар?',l:'Mr Waiz және Tom-мен сөйлесіңіз.',r(){talk(me=>[['Mr Waiz','Hello! What’s in your bag?','Сәлеметсіз бе! Сөмкеңізде не бар?',['hello','whatsbag']],[0,'A pen and a red cap.','Қалам мен қызыл кепка. Дауыстап айтыңыз'],['Mr Waiz','Well done!','Жарайсыз!',['welldone']],[0,'Hello! What’s your name?','Жаңа адам келді. Атын сұраңыз!'],['Tom','I’m Tom.','Мен Томмын.',['imtom']],[0,`I’m ${me}. What’s in your bag?`,'Танысып, сөмкесінде не бар екенін сұраңыз'],['Tom','A map and a red pen.','Карта мен қызыл қалам.',['mappen']],[0,'Nice to meet you. Goodbye!'],['Tom','Goodbye!','Сау болыңыз!',['goodbye']]],'Енді өз сөмкеңізге қарап, нақты заттарды атаңыз.')}},
 {t:'Жарайсыз!',l:'Сіз 3-сабақты аяқтадыңыз. Енді ағылшын әліпбиінің барлық 26 әрпін танисыз!',r(){
   S.done[S.step]=1;const m=S.miss.filter(w=>W[w]);
   if(m.length){v.append(el('<h2 style="margin-top:0">Тағы бір қайталаңыз</h2>'));const k=el('<div class="keys"></div>');m.forEach(w=>{const b=el(`<button class="en">${w} – ${W[w][1]}</button>`);b.onclick=()=>play(w);k.append(b)});v.append(k)}

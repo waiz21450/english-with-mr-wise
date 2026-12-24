@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="kk"><head><meta charset="utf-8">
-<title>English with Mr. Wise: Lesson 4</title>
+<title>English with Mr Waiz: Lesson 4</title>
 <meta name="claude:search" content="An interactive beginner English lesson for Kazakh speakers, made for a phone. The learner taps letters and words to hear them, traces letters with a finger, does short self-checking exercises and practises a short conversation with name spelling. Dark green screens with yellow and orange letter tiles. Also: alphabet lesson, phonics app, online worksheet.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Onest:wght@400;600;800&display=swap" rel="stylesheet">
@@ -177,7 +177,7 @@ function order(items){const box=el('<div></div>');v.append(box);let n=0;const sh
   box.append(a,k,say)};show()}
 const steps=[
 {t:'cover',r(){
-  v.append(el(`<p class="lead" style="margin:6px 0 20px">English with Mr. Wise</p>`));
+  v.append(el(`<p class="lead" style="margin:6px 0 20px">English with Mr Waiz</p>`));
   const b=el('<div class="blocks"></div>');[['sh','ship'],['ch','chat'],['th','three'],['oo','book']].forEach(([l,w])=>{const x=el(`<button class="en" aria-label="${l}, ${w}">${l}</button>`);x.onclick=()=>play(w);b.append(x)});v.append(b);
   v.append(el('<h1 tabindex="-1">Әріп тіркестері және әріптеп айту</h1>'),el('<p class="lead">4-сабақ. Бүгін екі әріптен бір дыбыс шығарып, атыңызды ағылшынша әріптеп айтасыз. Шамамен 20 минут.</p>'),
   el('<ul><li>sh, ch, th, ee, oo тіркестерін оқисыз</li><li>26 әріптің атауын естисіз</li><li>Атыңызды әріптеп айтасыз</li></ul>'))}},
@@ -236,7 +236,7 @@ const steps=[
   b.onclick=()=>{const c=spell(cur);if(!c.length){say.textContent='Алдымен атыңызды жазыңыз.';i.focus();return}play(...c);say.innerHTML='<b>Енді өзіңіз айтыңыз.</b>Экранға қарамай, 3 рет қайталап көріңіз. Құжатыңыздағы жазылуымен де салыстырыңыз.';fin()};
   ['Astana','Almaty','Aktau','Taraz','Oral'].forEach(c=>{const x=el(`<button class="en">${c}</button>`);x.onclick=()=>{draw(c);play(...spell(c));fin();out.scrollIntoView({block:'center'})};ct.append(x)});
   v.append(f,out,b,say,el('<h2>Енді қаланы әріптеңіз</h2>'),ct);draw(i.value)}},
-{t:'Нағыз әңгіме',l:'Mr. Wise және Dana-мен сөйлесіңіз. Өз сөздеріңізді дауыстап айтыңыз.',r(){talk(me=>{const sp=[...me.toUpperCase()].filter(c=>NM[c]).join(' – ');return[['Mr. Wise','Hello! What’s your name?','Сәлеметсіз бе! Атыңыз кім?',['hello','whats']],[0,`My name’s ${me}.`],['Mr. Wise','How do you spell it?','Қалай жазылады?',['spell']],[0,`${sp}.`,'Әр әріптің атауын айтыңыз'],['Mr. Wise','Thank you!','Рақмет!',['thanks']],[0,'Hello! What’s your name?','Жаңа адам келді. Атын сұраңыз!'],['Dana','My name’s Dana.','Менің атым Дана.',['dananame']],[0,'How do you spell it?','Атының қалай жазылатынын сұраңыз'],['Dana','D – A – N – A.','Ди – эй – эн – эй.',['danaspell']],[0,'Thank you! Nice to meet you.'],['Dana','Nice to meet you. Goodbye!','Танысқаныма қуаныштымын. Сау болыңыз!',['dananice','danabye']]]},'Енді отбасыңыздағы бір адамның атын әріптеп көріңіз.')}},
+{t:'Нағыз әңгіме',l:'Mr Waiz және Dana-мен сөйлесіңіз. Өз сөздеріңізді дауыстап айтыңыз.',r(){talk(me=>{const sp=[...me.toUpperCase()].filter(c=>NM[c]).join(' – ');return[['Mr Waiz','Hello! What’s your name?','Сәлеметсіз бе! Атыңыз кім?',['hello','whats']],[0,`My name’s ${me}.`],['Mr Waiz','How do you spell it?','Қалай жазылады?',['spell']],[0,`${sp}.`,'Әр әріптің атауын айтыңыз'],['Mr Waiz','Thank you!','Рақмет!',['thanks']],[0,'Hello! What’s your name?','Жаңа адам келді. Атын сұраңыз!'],['Dana','My name’s Dana.','Менің атым Дана.',['dananame']],[0,'How do you spell it?','Атының қалай жазылатынын сұраңыз'],['Dana','D – A – N – A.','Ди – эй – эн – эй.',['danaspell']],[0,'Thank you! Nice to meet you.'],['Dana','Nice to meet you. Goodbye!','Танысқаныма қуаныштымын. Сау болыңыз!',['dananice','danabye']]]},'Енді отбасыңыздағы бір адамның атын әріптеп көріңіз.')}},
 {t:'Жарайсыз!',l:'Сіз 4-сабақты аяқтадыңыз. Енді атыңызды ағылшынша әріптеп айта аласыз!',r(){
   S.done[S.step]=1;const m=S.miss.filter(w=>W[w]);
   if(m.length){v.append(el('<h2 style="margin-top:0">Тағы бір қайталаңыз</h2>'));const k=el('<div class="keys"></div>');m.forEach(w=>{const b=el(`<button class="en">${w} – ${W[w][1]}</button>`);b.onclick=()=>play(w);k.append(b)});v.append(k)}

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="kk"><head><meta charset="utf-8">
-<title>English with Mr. Wise: Lesson 1</title>
+<title>English with Mr Waiz: Lesson 1</title>
 <meta name="claude:search" content="An interactive beginner English lesson for Kazakh speakers, made for a phone. The learner taps letters and words to hear them, traces letters with a finger, does short self-checking exercises and practises a first conversation. Dark green screens with yellow and orange letter tiles. Also: alphabet lesson, phonics app, online worksheet.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Onest:wght@400;600;800&display=swap" rel="stylesheet">
@@ -130,7 +130,7 @@ const word=(w)=>`<span class="en">${w}</span>`;
 
 const steps=[
 {t:'cover',r(){
-  v.append(el(`<p class="lead" style="margin:6px 0 20px">English with Mr. Wise</p>`));
+  v.append(el(`<p class="lead" style="margin:6px 0 20px">English with Mr Waiz</p>`));
   const b=el('<div class="blocks"></div>');[['A','cat'],['B','bat'],['C','cap'],['H','hat'],['I','hit'],['K','kim'],['M','map'],['O','hot']].forEach(([l,c])=>{const x=el(`<button class="en" aria-label="${l} әрпі, ${c}">${l}</button>`);x.onclick=()=>play(c);b.append(x)});v.append(b);
   v.append(el('<h1 tabindex="-1">Алғашқы әріптер, алғашқы сөздер</h1>'),el('<p class="lead">1-сабақ. Нөлден бастаймыз, қателесуден қорықпаңыз. Шамамен 20 минут.</p>'),
   el('<ul><li>10 ағылшын әрпін танисыз</li><li>8 қысқа сөзді өзіңіз оқисыз</li><li>Ағылшынша амандасып, танысасыз</li></ul>'))}},
@@ -138,7 +138,7 @@ const steps=[
   const g=el('<div class="g2"></div>'),h=heard(4);[['🚕','TAXI','taxi'],['🏦','BANK','bank'],['🏨','HOTEL','hotel'],['☕','COFFEE','coffee']].forEach(([p,w,c])=>{const b=el(`<button class="tile"><span class="pic">${p}</span><span class="en w">${w}</span></button>`);listen(b,[c],c,h);g.append(b)});
   v.append(g,el('<p class="note">Көрдіңіз бе? Сіз ағылшынша біраз сөз білесіз.</p>'))}},
 {t:'Hello!',l:'Әзірге оқымаймыз: тек тыңдап, үш реттен қайталаңыз.',r(){
-  const h=heard(4);[['Hello!','Сәлеметсіз бе!','hello'],['I’m Mr. Wise.','Мен Mr. Wise-бын.','im'],['Nice to meet you.','Танысқаныма қуаныштымын.','nice'],['Goodbye!','Сау болыңыз!','goodbye']].forEach(([e,k,c])=>{const b=el(`<button class="row">${ico}<span><span class="en">${e}</span><small>${k}</small></span></button>`);listen(b,[c],c,h);v.append(b)});
+  const h=heard(4);[['Hello!','Сәлеметсіз бе!','hello'],['I’m Mr Waiz.','Мен Mr Waiz-бын.','im'],['Nice to meet you.','Танысқаныма қуаныштымын.','nice'],['Goodbye!','Сау болыңыз!','goodbye']].forEach(([e,k,c])=>{const b=el(`<button class="row">${ico}<span><span class="en">${e}</span><small>${k}</small></span></button>`);listen(b,[c],c,h);v.append(b)});
   v.append(el('<p class="note">I’m – «мен … -мын / -мін» деген мағынада. «Айм» деп қысқа айтылады.</p>'))}},
 {t:'Дос әріптер',l:'Түрі де, дыбысы да қазақшаға ұқсас. Басып, сөзді тыңдаңыз.',r(){
   const g=el('<div class="g3"></div>'),h=heard(5);[['A a','ә','cat','cat'],['K k','к','Kim','kim'],['M m','м','map','map'],['O o','о','hot','hot'],['T t','т','top','top']].forEach(([l,s,w,c])=>{const m=w.replace(new RegExp(l[0],'i'),x=>`<u>${x}</u>`),b=el(`<button class="tile"><span class="en">${l}</span><small>[ ${s} ]</small><span class="en w">${m}</span></button>`);listen(b,[c],c,h);g.append(b)});
@@ -187,7 +187,7 @@ const steps=[
     a.onclick=()=>{g.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));a.classList.add('on');sel={w,a};play(w);say.textContent=''};
     b.onclick=()=>{if(!sel){say.textContent='Алдымен сол жақтан сөз таңдаңыз.';return}if(sel.w===r){[sel.a,b].forEach(x=>{x.classList.remove('on');x.classList.add('ok');x.disabled=true});sel=null;n++;say.innerHTML='<b>Дұрыс!</b>';if(n===6)fin()}else{missed(sel.w);say.innerHTML=`<b>Тағы бір рет байқап көріңіз.</b>${sel.w.toUpperCase()} сөзін дауыстап оқыңыз.`}};
     g.append(a,b)});v.append(g,say)}},
-{t:'Танысайық!',l:'Mr. Wise-бен алғашқы әңгімеңіз.',r(){
+{t:'Танысайық!',l:'Mr Waiz-бен алғашқы әңгімеңіз.',r(){
   const T={а:'a',ә:'a',б:'b',в:'v',г:'g',ғ:'g',д:'d',е:'e',ё:'yo',ж:'zh',з:'z',и:'i',й:'i',к:'k',қ:'k',л:'l',м:'m',н:'n',ң:'n',о:'o',ө:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ұ:'u',ү:'u',ф:'f',х:'kh',һ:'h',ц:'ts',ч:'ch',ш:'sh',щ:'sh',ъ:'',ы:'y',і:'i',ь:'',э:'e',ю:'yu',я:'ya'};
   const lat=s=>{const o=[...s.trim().toLowerCase()].map(c=>c in T?T[c]:c).join('');return o.replace(/(^|[\s-])(\S)/g,(m,a,b)=>a+b.toUpperCase())};
   const f=el('<div><label for="nm">Атыңыз кім?</label><input id="nm" autocomplete="off" maxlength="24" placeholder="Мысалы: Айгерім"><p class="lead" id="lt" style="margin:8px 0 4px"></p><p style="margin:12px 0 0">Немесе бір есімді оқып, сол адам болыңыз:</p></div>'),ks=el('<div class="keys"></div>'),st=el('<button class="go" style="width:100%">Әңгімені бастау</button>'),log=el('<div style="margin-top:18px" aria-live="polite"></div>');v.append(f,ks,st,log);
@@ -196,9 +196,9 @@ const steps=[
   ['Tom','Kim','Bob','Pam','Tim','Pat'].forEach(n=>{const b=el(`<button class="en">${n}</button>`);b.onclick=()=>{i.value=n;hint();play(n.toLowerCase())};ks.append(b)});
   st.onclick=()=>{const me=lat(i.value);if(!me){lt.textContent='Алдымен атыңызды жазыңыз немесе есім таңдаңыз.';i.focus();return}
     log.innerHTML='';st.textContent='Басынан бастау';
-    const D=[['Hello! I’m Mr. Wise.','Сәлеметсіз бе! Мен Mr. Wise-бын.',['hello','im']],[`Hello! I’m ${me}.`,'Дауыстап айтыңыз'],['Nice to meet you.','Танысқаныма қуаныштымын.',['nice']],['Nice to meet you.','Дауыстап айтыңыз'],['Goodbye!','Сау болыңыз!',['goodbye']],['Goodbye!','Дауыстап айтыңыз']];
+    const D=[['Hello! I’m Mr Waiz.','Сәлеметсіз бе! Мен Mr Waiz-бын.',['hello','im']],[`Hello! I’m ${me}.`,'Дауыстап айтыңыз'],['Nice to meet you.','Танысқаныма қуаныштымын.',['nice']],['Nice to meet you.','Дауыстап айтыңыз'],['Goodbye!','Сау болыңыз!',['goodbye']],['Goodbye!','Дауыстап айтыңыз']];
     const go=n=>{if(n>=D.length){log.append(el('<p class="note"><b>Керемет!</b> Сіз ағылшынша алғашқы әңгімеңізді аяқтадыңыз.</p>'));play('welldone');fin();log.lastChild.scrollIntoView({block:'end'});return}
-      const[e,k,c]=D[n],b=el(`<div class="bub ${c?'':'me'}"><small></small><span class="en"></span><small></small></div>`);b.children[0].textContent=c?'Mr. Wise':me;b.children[1].textContent=e;b.children[2].textContent=k;log.append(b);
+      const[e,k,c]=D[n],b=el(`<div class="bub ${c?'':'me'}"><small></small><span class="en"></span><small></small></div>`);b.children[0].textContent=c?'Mr Waiz':me;b.children[1].textContent=e;b.children[2].textContent=k;log.append(b);
       if(c){play(...c);go(n+1);return}
       const y=el('<button class="go" style="display:block;margin:0 0 14px auto">Айттым</button>');y.onclick=()=>{y.remove();go(n+1)};log.append(y);y.scrollIntoView({block:'end'})};go(0)}}},
 {t:'Жарайсыз!',l:'Сіз 1-сабақты аяқтадыңыз: 10 әріп, 8 сөз, бір әңгіме.',r(){
