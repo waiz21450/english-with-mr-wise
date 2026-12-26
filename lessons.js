@@ -1,7 +1,7 @@
 /* number of the newest lesson online */
-window.LAST_LESSON=15;
+window.LAST_LESSON=16;
 /* how many steps each lesson has: lesson 1, lesson 2, ... (add one number for every new lesson) */
-window.STEPS=[16,16,16,16,15,16,16,16,16,15,16,14,14,16,14];
+window.STEPS=[16,16,16,16,15,16,16,16,16,15,16,14,14,16,14,14];
 /* remembers the best result of every lesson on this phone, even if the learner starts a lesson again */
 window.PROGRESS=()=>{let best={};try{best=JSON.parse(localStorage.getItem('mrwise-best'))||{};
   STEPS.forEach((n,i)=>{let s=null;try{s=JSON.parse(localStorage.getItem('mrwise-l'+(i+1)))}catch(e){}
