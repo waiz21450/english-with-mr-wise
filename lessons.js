@@ -2,6 +2,8 @@
 window.LAST_LESSON=17;
 /* how many steps each lesson has: lesson 1, lesson 2, ... (add one number for every new lesson) */
 window.STEPS=[16,16,16,16,15,16,16,16,16,15,16,14,14,16,14,14,13];
+/* certificates: first and last lesson of each (certificate.html?n=1, 2, ...) */
+window.CERTS=[[1,5],[6,10]];
 /* remembers the best result of every lesson on this phone, even if the learner starts a lesson again */
 window.PROGRESS=()=>{let best={};try{best=JSON.parse(localStorage.getItem('mrwise-best'))||{};
   STEPS.forEach((n,i)=>{let s=null;try{s=JSON.parse(localStorage.getItem('mrwise-l'+(i+1)))}catch(e){}

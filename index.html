@@ -13,7 +13,7 @@ strong{display:block;line-height:1.25}small{color:#4c6662;font-size:15px}
 #lv{background:#143f3b;border-radius:20px;padding:18px;margin:0 0 24px}#lv h2{font-size:26px;line-height:1.15;margin:0 0 4px}#lv p{margin:0 0 12px;font-size:16px}
 .seg{display:flex;gap:5px;margin:0 0 14px}.seg i{flex:1;height:10px;border-radius:5px;background:#ffffff2b;overflow:hidden}.seg i u,.bar u{display:block;height:100%;background:#f2b84b;border-radius:5px}
 #send{width:100%;min-height:48px;border:1px solid #ffffff66;border-radius:14px;background:none;color:#fff;font:inherit;font-size:16px;font-weight:600;line-height:1.3;padding:10px 14px;cursor:pointer}#send:focus-visible{outline:3px solid #f2b84b;outline-offset:3px}
-#cert{justify-content:center;min-height:52px;margin-top:10px;background:#f2b84b;color:#2b1c00;font-weight:600;border-radius:14px;padding:10px 14px}#cert:focus-visible{outline-color:#fff}a>span{flex:1;min-width:0}.bar{display:block;height:7px;border-radius:4px;background:#dfeae8;margin:10px 0 4px;overflow:hidden}.bar u{background:#1f5c57}.st{display:block;font-weight:600;color:#1f5c57;font-size:14px}a.ok b{background:#1f5c57;color:#fff}
+.cert{justify-content:center;min-height:52px;margin-top:10px;background:#f2b84b;color:#2b1c00;font-weight:600;border-radius:14px;padding:10px 14px}.cert.got{background:none;border:1px solid #ffffff66;color:#fff}.cert:focus-visible{outline-color:#fff}a>span{flex:1;min-width:0}.bar{display:block;height:7px;border-radius:4px;background:#dfeae8;margin:10px 0 4px;overflow:hidden}.bar u{background:#1f5c57}.st{display:block;font-weight:600;color:#1f5c57;font-size:14px}a.ok b{background:#1f5c57;color:#fff}
 </style></head><body><main><h1>English with Mr&nbsp;Waiz</h1><p>Сабақты таңдап, бастаңыз.</p><section id="lv" aria-label="Деңгейіңіз" hidden></section><ol>
 <li><a href="lesson-1.html"><b>1</b><span><strong>Алғашқы әріптер, алғашқы сөздер</strong><small>10 ағылшын әрпін танисыз · 8 қысқа сөзді өзіңіз оқисыз · Ағылшынша амандасып, танысасыз</small></span></a></li>
 <li><a href="lesson-2.html"><b>2</b><span><strong>Жаңа әріптер, жаңа сөздер</strong><small>Тағы 8 ағылшын әрпін танисыз · Үйдегі заттарды ағылшынша оқып, атайсыз · Адамның атын ағылшынша сұрайсыз</small></span></a></li>
@@ -42,9 +42,11 @@ document.querySelectorAll('ol a').forEach((a,i)=>{const n=i+1,d=best[n]||0;if(!S
   if(d)a.lastElementChild.insertAdjacentHTML('beforeend',`<span class="bar"><u style="width:${pc(n)*100}%"></u></span><span class="st">${ok(n)?'✓ Аяқталды · ':''}${d} / ${STEPS[i]} қадам</span>`)});
 const all=done>=TOTAL,k=all?8:ENDS.findIndex(e=>done<e),from=k?ENDS[k-1]:0,need=ENDS[k]-done,level=k+1;
 $('#lv').innerHTML=`<h2>${level}-деңгей <span style="font-weight:400;font-size:18px;color:#d5e8e5">/ 9</span></h2><p>${all?'Құттықтаймыз! Сіз курсты толық аяқтадыңыз.':`Аяқталған сабақ: ${done} / ${TOTAL}. ${level<9?'Келесі деңгейге':'Курстың соңына'} дейін ${need} сабақ қалды.`}</p><div class="seg" role="img" aria-label="${level}-деңгей, барлығы 9 деңгей">${ENDS.map((e,i)=>{const s=i?ENDS[i-1]:0;return `<i><u style="width:${Math.max(0,Math.min(1,(done-s)/(e-s)))*100}%"></u></i>`}).join('')}</div><button id="send">Нәтижемді мұғалімге жіберу</button>`;
-/* certificate for lessons 1-5 */
-{const left=[1,2,3,4,5].filter(n=>!ok(n)).length;let has=0;try{has=!!localStorage.getItem('mrwise-cert1')}catch(_){}
-$('#lv').insertAdjacentHTML('beforeend',has||!left?`<a id="cert" href="certificate.html">${has?'Сертификатымды көру':'Сертификатты алу'}</a>`:`<p style="margin:12px 0 0;font-size:15px">Алғашқы бес сабақты аяқтап, атыңыз жазылған сертификат алыңыз. Тағы ${left} сабақ қалды.</p>`)}
+/* certificates: a button for each one earned, and a hint for the next one */
+{let html='',hint=0;(window.CERTS||[[1,5]]).forEach(([a,z],i)=>{let left=0,has=0;for(let n=a;n<=z;n++)if(!ok(n))left++;try{has=!!localStorage.getItem('mrwise-cert'+(i+1))}catch(_){}
+if(has||!left)html+=`<a class="cert${has?' got':''}" href="certificate.html${i?'?n='+(i+1):''}">${has?'Сертификатым':'Сертификатты алу'}: ${a}–${z}</a>`;
+else if(!hint){hint=1;html+=`<p style="margin:12px 0 0;font-size:15px">${a}–${z}-сабақтарды аяқтап, атыңыз жазылған сертификат алыңыз. Тағы ${left} сабақ қалды.</p>`}});
+$('#lv').insertAdjacentHTML('beforeend',html)}
 $('#lv').hidden=false;
 $('#send').onclick=async e=>{let name='';for(let n=1;n<=STEPS.length&&!name;n++)try{name=(JSON.parse(localStorage.getItem('mrwise-l'+n))||{}).name||''}catch(_){}
   const b=e.currentTarget,part=STEPS.map((s,i)=>i+1).filter(n=>best[n]&&!ok(n)).map(n=>`${n}-сабақ (${best[n]}/${STEPS[n-1]})`),
